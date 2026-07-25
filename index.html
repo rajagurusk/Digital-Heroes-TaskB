@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inherit and Improve — Engineering Assessment</title>
+<style>
+  :root {
+    --ink: #1c2027;
+    --muted: #5b6472;
+    --line: #e4e7ec;
+    --accent: #2f5fdc;
+    --accent-soft: #eef2fd;
+    --bg: #fbfbfa;
+    --code-bg: #14171c;
+    --code-text: #d8dde5;
+    --risk-high: #c0392b;
+    --risk-med: #b8860b;
+    --risk-low: #2e7d32;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Georgia", "Iowan Old Style", serif;
+    line-height: 1.65;
+  }
+  .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  header.top {
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .top-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  nav.toc {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    display: flex;
+    gap: 18px;
+    font-size: 13px;
+  }
+  nav.toc a { color: var(--muted); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+
+  .hero {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 64px 24px 40px;
+  }
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  h1.title {
+    font-size: 42px;
+    margin: 0 0 18px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 640px;
+  }
+
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+  section { padding-top: 56px; scroll-margin-top: 80px; }
+  section h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  section h2 .num {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  h3 { font-size: 20px; margin: 34px 0 10px; }
+  p { color: #2b2f38; }
+
+  table.risk {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font-size: 14.5px;
+    margin: 18px 0 8px;
+  }
+  table.risk th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--line);
+  }
+  table.risk td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.risk tr:last-child td { border-bottom: none; }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .pill.high { background: #fdecea; color: var(--risk-high); }
+  .pill.med { background: #fdf3e0; color: var(--risk-med); }
+  .pill.low { background: #e9f6ea; color: var(--risk-low); }
+
+  .phase {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    background: #fff;
+  }
+  .phase .phase-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .phase h4 { margin: 0 0 10px; font-size: 19px; font-family: Georgia, serif; }
+  .phase ul { margin: 0; padding-left: 20px; color: #2b2f38; }
+  .phase ul li { margin-bottom: 6px; }
+  .phase .why {
+    margin-top: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font-size: 13.5px;
+    color: var(--muted);
+    border-left: 3px solid var(--accent-soft);
+    padding-left: 12px;
+  }
+
+  .code-block {
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 10px;
+    padding: 20px 22px;
+    font-family: "SF Mono", "Fira Code", Consolas, monospace;
+    font-size: 13px;
+    overflow-x: auto;
+    line-height: 1.6;
+    white-space: pre;
+  }
+  .code-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 28px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .code-label.before { color: var(--risk-high); }
+  .code-label.after { color: var(--risk-low); }
+  .code-label::before {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+  }
+
+  .improve-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  }
+  .improve-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .improve-card .k { font-weight: 700; font-size: 13.5px; margin-bottom: 6px; }
+  .improve-card .v { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+  .standard-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .standard-row:last-child { border-bottom: none; }
+  .standard-row .name {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .standard-row .desc p { margin: 0 0 8px; font-size: 15px; }
+  .standard-row .desc p:last-child { margin-bottom: 0; }
+  .adoption-note {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font-size: 13.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  footer.site {
+    border-top: 1px solid var(--line);
+    padding: 32px 24px 48px;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer.site a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  footer.site a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    h1.title { font-size: 30px; }
+    nav.toc { display: none; }
+    .improve-grid { grid-template-columns: 1fr; }
+    .standard-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">Inherit &amp; Improve</div>
+    <nav class="toc">
+      <a href="#assessment">Assessment</a>
+      <a href="#migration">Migration</a>
+      <a href="#refactor">Refactor</a>
+      <a href="#standards">Standards</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow sans">Digital Heroes — Task B</div>
+  <h1 class="title">Taking over a codebase that can't go down</h1>
+  <p class="lede">A working assessment of a live system with no tests, business logic buried in route handlers, direct database access from the frontend, and secrets checked into the repo — and a plan to fix it without ever stopping the trucks.</p>
+</div>
+
+<main>
+
+  <!-- ASSESSMENT -->
+  <section id="assessment">
+    <h2><span class="num">01</span> Assessment</h2>
+
+    <p>Four structural problems, ranked by the risk of leaving each one in place rather than by how satisfying they'd be to fix. The ordering matters more than the list: a codebase like this fails from the top of this table down, not the bottom up.</p>
+
+    <table class="risk">
+      <thead>
+        <tr><th style="width:26%">Issue</th><th style="width:12%">Risk if left</th><th>Why it's ranked here</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Secrets committed to the repo</strong></td>
+          <td><span class="pill high">Critical</span></td>
+          <td>This is the only issue on the list with a blast radius outside the codebase. A leaked DB credential or API key is a live incident the moment it's pushed, not a slow-burning quality problem — and it can't be fixed gradually, only rotated and removed immediately. Fix first because it's fast, cheap, and the cost of delay is unbounded.</td>
+        </tr>
+        <tr>
+          <td><strong>Direct DB calls from the frontend</strong></td>
+          <td><span class="pill high">High</span></td>
+          <td>This means the database is exposed to the public internet with no server-side authorization layer in between. Every query the client can construct, an attacker can construct. It's both a security hole and the reason "add a permission check" later becomes a rewrite instead of a patch. Fixing it forces the API boundary that everything else depends on.</td>
+        </tr>
+        <tr>
+          <td><strong>No tests</strong></td>
+          <td><span class="pill med">High, compounding</span></td>
+          <td>Not urgent in isolation — nothing breaks today because tests don't exist. But it's a multiplier on every other fix: without tests, every refactor below is a leap of faith on a system that "cannot go down." Risk compounds the longer it's deferred, since the untested surface area only grows.</td>
+        </tr>
+        <tr>
+          <td><strong>Business logic inside route handlers</strong></td>
+          <td><span class="pill med">Medium</span></td>
+          <td>The most annoying day-to-day, the least dangerous acutely. It slows every feature and makes the untestable parts of the app untestable, but it doesn't leak data or take the site down on its own. Fix last of the four because it's safe to leave running while the other three get handled, and because untangling it goes faster once tests exist to hold the behavior steady.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- MIGRATION PLAN -->
+  <section id="migration">
+    <h2><span class="num">02</span> Migration plan</h2>
+    <p>No big-bang rewrite. Each phase ships something real, in production, while the old code keeps serving traffic underneath it — the strangler pattern, not a parallel system built in secret and swapped in one Friday night.</p>
+
+    <div class="phase">
+      <div class="phase-label">Week 1</div>
+      <h4>Stop the bleeding</h4>
+      <ul>
+        <li>Rotate every credential currently in the repo; move them to environment variables / a secrets manager. Scrub git history for the old values.</li>
+        <li>Add a <code>.env.example</code> and a pre-commit hook that blocks secret-shaped strings from being committed again.</li>
+        <li>Put a thin authenticated API layer in front of the two or three highest-traffic direct-DB-call paths from the frontend — not all of them, just the ones an attacker would reach first (auth, payments, user data).</li>
+        <li>No refactor of business logic yet. This week is entirely about closing the two issues that can turn into an incident with zero warning.</li>
+      </ul>
+      <div class="why">Ships: a secrets-free repo and a narrowed attack surface. Nothing about how the app is structured changes yet — deliberately, so this phase carries almost no regression risk.</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-label">Month 1</div>
+      <h4>Build the safety net, then start moving</h4>
+      <ul>
+        <li>Stand up a test runner and CI pipeline. Write characterization tests against the current (messy) route handlers first — tests that describe what the system actually does today, not what it should do. This is the harness the rest of the plan leans on.</li>
+        <li>Finish moving all remaining direct frontend-to-DB calls behind the API layer started in week 1.</li>
+        <li>Begin extracting business logic out of the two or three most-changed route handlers into a service layer, one route at a time, each one covered by a characterization test before it's touched.</li>
+      </ul>
+      <div class="why">Ships: CI running on every PR, a fully closed DB boundary, and the first handful of routes refactored with tests proving behavior didn't shift. This is also where the team gets its first real evidence the plan is working, which matters for phase four.</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-label">Quarter 1</div>
+      <h4>Make the new pattern the default, not the exception</h4>
+      <ul>
+        <li>Continue the route-by-route extraction into controller → service → repository layers, prioritized by which routes change most often (highest ongoing pain relief per hour spent).</li>
+        <li>Raise test coverage requirements incrementally on touched files (e.g. "any file you edit this quarter needs tests before merge") rather than mandating a blanket coverage number on day one.</li>
+        <li>Document the new pattern as the house style and require new features to follow it from the start, so the untouched legacy corner shrinks by attrition instead of needing a dedicated rewrite sprint.</li>
+      </ul>
+      <div class="why">Ships: a codebase where the newest and most-touched 60-70% of routes follow the new pattern with tests, while untouched legacy routes keep running exactly as before. The remaining legacy surface is small, known, and low-traffic enough to schedule deliberately rather than urgently.</div>
+    </div>
+  </section>
+
+  <!-- REFACTOR -->
+  <section id="refactor">
+    <h2><span class="num">03</span> Before / after refactor</h2>
+    <p>A realistic example of exactly the pattern described in the brief: a checkout route with business logic, a raw DB call, and a hardcoded secret all living in the handler.</p>
+
+    <div class="code-label before">Before</div>
+    <div class="code-block">app.post('/api/checkout', async (req, res) => {
+  const { userId, cartItems, couponCode } = req.body;
+
+  // business logic tangled into the route
+  let total = 0;
+  for (const item of cartItems) {
+    total += item.price * item.qty;
+  }
+  if (couponCode === 'SAVE10') {
+    total = total * 0.9;
+  }
+  if (total > 500) {
+    total = total - 20; // "big order" discount, undocumented
+  }
+
+  // raw db call straight from the handler
+  const client = new MongoClient(
+    "mongodb+srv://admin:Passw0rd123@cluster0.mongodb.net" // hardcoded secret
+  );
+  await client.connect();
+  const db = client.db('shop');
+
+  const order = await db.collection('orders').insertOne({
+    userId, cartItems, total, createdAt: new Date()
+  });
+
+  // side effect buried with no error handling
+  await fetch('https://payments.example.com/charge', {
+    method: 'POST',
+    body: JSON.stringify({ userId, amount: total })
+  });
+
+  res.json({ orderId: order.insertedId, total });
+});</div>
+
+    <div class="code-label after">After</div>
+    <div class="code-block">// routes/orders.js  — HTTP concerns only
+router.post('/api/checkout', authenticate, async (req, res, next) => {
+  try {
+    const order = await orderService.checkout(req.user.id, req.body);
+    res.status(201).json(order);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// services/orderService.js — business logic, unit-testable, no HTTP or DB detail
+async function checkout(userId, { cartItems, couponCode }) {
+  const total = pricingService.calculateTotal(cartItems, couponCode);
+  const order = await orderRepository.create({ userId, cartItems, total });
+  await paymentService.charge(userId, total); // itself wraps error handling + retries
+  return order;
+}
+
+// services/pricingService.js — pure function, trivial to test
+function calculateTotal(cartItems, couponCode) {
+  let total = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+  if (couponCode === COUPONS.SAVE10) total *= 0.9;
+  if (total > BULK_DISCOUNT_THRESHOLD) total -= BULK_DISCOUNT_AMOUNT;
+  return total;
+}
+
+// repositories/orderRepository.js — only place that touches the DB
+async function create(order) {
+  return db.collection('orders').insertOne({ ...order, createdAt: new Date() });
+}
+
+// config.js — reads from environment, never committed
+const MONGO_URI = process.env.MONGO_URI;</div>
+
+    <div class="improve-grid">
+      <div class="improve-card">
+        <div class="k">Testability</div>
+        <div class="v">calculateTotal is now a pure function — coupon logic and the undocumented bulk discount can be unit tested directly, with no server, database, or network call involved.</div>
+      </div>
+      <div class="improve-card">
+        <div class="k">Security</div>
+        <div class="v">The credential moved to an environment variable and out of source control. It can now be rotated without a code change or a redeploy of application logic.</div>
+      </div>
+      <div class="improve-card">
+        <div class="k">Single responsibility</div>
+        <div class="v">The route only translates HTTP in and out. Pricing, persistence, and payment are each owned by one file, so a pricing bug and a database bug can no longer hide in the same 25 lines.</div>
+      </div>
+      <div class="improve-card">
+        <div class="k">Failure handling</div>
+        <div class="v">Errors now propagate through <code>next(err)</code> to centralized error handling instead of crashing the request silently or leaving an order half-created with no charge.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDARDS -->
+  <section id="standards">
+    <h2><span class="num">04</span> Standards &amp; adoption</h2>
+
+    <div class="standard-row">
+      <div class="name">Layered architecture</div>
+      <div class="desc"><p>Routes handle HTTP only; services hold business logic; repositories are the only code that talks to the database. No exceptions, enforced by code review, not tooling alone — tooling can't tell the difference between a repository function and a service function that happens to also query the DB.</p></div>
+    </div>
+    <div class="standard-row">
+      <div class="name">Tests required on touched code</div>
+      <div class="desc"><p>Not "100% coverage by Friday." Any file a PR modifies needs tests for the logic it changes. This makes the bar proportional to the work already being done, so it never feels like a separate, competing project.</p></div>
+    </div>
+    <div class="standard-row">
+      <div class="name">No secrets in source</div>
+      <div class="desc"><p>Enforced with a pre-commit hook and a CI check, not a policy document. If it's technically impossible to commit a secret, no one has to remember not to.</p></div>
+    </div>
+    <div class="standard-row">
+      <div class="name">Small, reviewed PRs</div>
+      <div class="desc"><p>A cap (soft guideline, not a bot-enforced hard limit) on PR size. Large refactor PRs are the ones most likely to get rubber-stamped without a real review, which is exactly the failure mode that created this codebase in the first place.</p></div>
+    </div>
+
+    <h3>Getting a resistant team to actually adopt this</h3>
+    <p>Standards fail when they're introduced as a memo. This works instead:</p>
+    <ul>
+      <li><strong>Start on the code causing the team the most pain right now</strong> — usually the file everyone already complains about. Fixing that first buys credibility that a generic style guide never does.</li>
+      <li><strong>Pair on the first two or three refactors</strong> instead of writing the standard and handing it off. People adopt patterns they helped shape far more readily than ones handed to them.</li>
+      <li><strong>Make the new pattern the path of least resistance</strong> — a code generator, a template, a snippet — so following the standard is less typing than not following it.</li>
+      <li><strong>Never require it retroactively.</strong> The standard applies going forward, to touched code. Nobody has to defend a decision made two years ago under different constraints, which removes most of the reason to be defensive about it.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site">
+  Built for Digital Heroes Training Task || Rajaguru Sivakumar<br/>
+  <a href="https://digitalheroesco.com" target="_blank" rel="noopener">Built for Digital Heroes Training Task</a>
+</footer>
+
+</body>
+</html>
